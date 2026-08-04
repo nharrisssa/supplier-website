@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="View, filter, update, and export supplier categories.">
+    <title>Supplier Directory</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div>
+          <p class="eyebrow">Procurement workspace</p>
+          <h1>Supplier Directory</h1>
+          <p class="intro">Review supplier records and keep categories up to date.</p>
+        </div>
+        <button id="export-button" class="primary-button" type="button" disabled>
+          Export filtered CSV
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="supplier-table-heading">
+        <div class="toolbar">
+          <div class="search-field">
+            <label for="global-search">Search all columns</label>
+            <input id="global-search" type="search" placeholder="Search suppliers, IDs, or categories" autocomplete="off">
+          </div>
+          <p id="row-count" class="row-count" aria-live="polite">Loading suppliers…</p>
+        </div>
+
+        <div id="error-message" class="error-message" role="alert" hidden></div>
+
+        <h2 id="supplier-table-heading" class="visually-hidden">Suppliers</h2>
+        <div class="table-scroll" tabindex="0" aria-label="Scrollable supplier table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="none">
+                  <button class="sort-button" type="button" data-column="name">
+                    Supplier Name <span class="sort-indicator" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button class="sort-button" type="button" data-column="id">
+                    IFS Cloud Supplier ID <span class="sort-indicator" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button class="sort-button" type="button" data-column="category">
+                    Supplier Category <span class="sort-indicator" aria-hidden="true"></span>
+                  </button>
+                </th>
+              </tr>
+              <tr class="filter-row">
+                <th scope="col">
+                  <label class="visually-hidden" for="filter-name">Filter Supplier Name</label>
+                  <input id="filter-name" type="search" data-filter="name" placeholder="Filter name" autocomplete="off">
+                </th>
+                <th scope="col">
+                  <label class="visually-hidden" for="filter-id">Filter IFS Cloud Supplier ID</label>
+                  <input id="filter-id" type="search" data-filter="id" placeholder="Filter ID" autocomplete="off">
+                </th>
+                <th scope="col">
+                  <label class="visually-hidden" for="filter-category">Filter Supplier Category</label>
+                  <input id="filter-category" type="search" data-filter="category" placeholder="Filter category" autocomplete="off">
+                </th>
+              </tr>
+            </thead>
+            <tbody id="supplier-rows"></tbody>
+          </table>
+        </div>
+        <p class="edit-note">Supplier category is the only editable field. Changes remain in this browser session and are included in exports.</p>
+      </section>
+    </main>
+  </body>
+</html>
